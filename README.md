@@ -23,7 +23,8 @@ Arrakis Toolkit, gün içi işlemlerde baktığım her şeyi tek bir indikatörd
 - Midnight Open
 - birden çok zaman diliminin FVG'leri
 - SMT uyumsuzlukları
-- üst zaman dilimi mini grafikleri
+- son 4 üst zaman dilimi mumunu gösteren grafik
+- önceki gün, hafta ve HTF mumunun EQ çizgileri
 
 Bütün saatler New York saatine göredir.
 
@@ -33,8 +34,8 @@ Bütün saatler New York saatine göredir.
 - [Killzone kutuları](#killzone-kutuları)
 - [FVG'ler](#fvgler)
 - [SMT](#smt)
-- [Mini grafikler (HTF mumları)](#mini-grafikler-htf-mumları)
-- [Seviyeler: PDH/PDL, NWOG/NDOG, Midnight Open](#seviyeler-pdhpdl-nwogndog-midnight-open)
+- [HTF mumları](#htf-mumları)
+- [Seviyeler: PDH/PDL, EQ, NWOG/NDOG, Midnight Open](#seviyeler-pdhpdl-eq-nwogndog-midnight-open)
 - [Ayırıcılar](#ayırıcılar)
 - [Watermark](#watermark)
 - [Görünüm: Temiz / Tam](#görünüm-temiz--tam)
@@ -77,7 +78,8 @@ Fair Value Gap'ler birden çok zaman diliminden aynı anda çizilir: 1m, 5m, 15m
 - **Orta çizgi (CE):** Kesikli çizilir. Fiyat CE'ye değince soluklaşır.
 - **Dolan FVG:** Silinmez, soluk kalır.
 - **Fiyata yakınlık:** Fiyatın hemen üstündeki ve altındaki FVG tam renkte kalır, diğerleri biraz soluklaşır.
-- **Uzama süresi:** Her zaman dilimi için ayrı ayarlanabilir.
+- **Uzama süresi:** Her zaman dilimi için ayrı ayarlanabilir. 1D, 1W ve 1M FVG'ler varsayılan olarak **sınırsızdır**, yani dolana kadar uzar.
+- **Eski FVG'ler düşük zaman dilimlerinde:** 5m gibi bir grafikte TradingView sadece birkaç haftalık mum yükler. İndikatör 1D, 1W ve 1M mumlarının tüm geçmişini ayrıca tarar; grafiğin geçmişinden önce oluşmuş ama hâlâ dolmamış FVG'ler de çizilir.
 
 ![Çok zaman dilimli FVG'ler ve kesinleşme zamanları](images/fvg.png)
 
@@ -94,34 +96,34 @@ Fair Value Gap'ler birden çok zaman diliminden aynı anda çizilir: 1m, 5m, 15m
   | 15m | 4h |
   | 1h, 4h | 1D |
 
-- **Mini grafiklerde SMT:** Her mini grafik kendi zaman diliminde ayrıca SMT gösterir.
 - **Otomatik karşı sembol:** EURUSD ↔ GBPUSD, AUDUSD ↔ NZDUSD, USDJPY ↔ USDCHF, XAUUSD ↔ XAGUSD, NAS100 ↔ SPX500, US100 ↔ US500, NQ ↔ ES, MNQ ↔ MES, GC ↔ SI, BTC ↔ ETH. DXY, EURUSD ile **ters** ilişkili olarak karşılaştırılır. Listede olmayan sembollerde karşı sembolü ayarlardan elle seçebilirsin.
 
-### Mini grafikler (HTF mumları)
+### HTF mumları
 
-Grafiğin sağında iki küçük üst zaman dilimi grafiği durur. Ana grafiği değiştirmeden büyük resmi görmeyi sağlar.
+Grafiğin sağında, bir üst zaman diliminin **son 4 mumu** durur: oluşan mum ve önceki 3 mum. Ana grafiği değiştirmeden büyük resmi görmeyi sağlar.
 
-![Mini grafikler](images/mini-charts.png)
+- **Zaman dilimi:** Grafiğin zaman dilimine göre kendiliğinden seçilir, istersen elle de seçebilirsin.
 
-- **Zaman dilimleri:** Grafiğin zaman dilimine göre kendiliğinden seçilir, istersen elle de seçebilirsin.
+  | Grafik | HTF mumları |
+  |---|---|
+  | 1m | 15m |
+  | 3m, 5m | 1h |
+  | 15m, 30m | 4h |
+  | 1h – 4h | 1D |
+  | 1D | 1W |
+  | 1W | 1M |
 
-  | Grafik | Üst grup | Alt grup |
-  |---|---|---|
-  | 1m | 15m | 1h |
-  | 5m | 1h | 1D |
-  | 15m | 4h | 1D |
-  | 1h – 4h | 1D | 1W |
-  | daha üstü | 1M | 3M |
+- **Ölçek:** Mumlar son 100 barın fiyat aralığına sığdırılır; fiyatları ana grafikle hizalı değildir.
+- **Etiketler:** Her mumun üstünde açılış zamanı yazar: gün içinde saat, 1D'de gün, 1W'de tarih, 1M'de ay. Başlıkta zaman dilimi ve mumun kapanmasına kalan süre yazar, örneğin `1h • 23:41`.
+- **Boyut:** Grafikten uzaklık, mum genişliği ve mum aralığı ayarlanabilir.
 
-- **İçerik:** Varsayılan olarak son 60 mum çizilir. Ana grafikle aynı mum renklerini kullanır. Üzerinde FVG'ler, günlük ayırıcı, ızgara, zaman ekseni, son fiyat çizgisi ve SMT bulunur.
-- **Başlık:** Zaman dilimini, mumun kapanmasına kalan süreyi ve SMT karşı sembolünü yazar, örneğin `1h · 03:00 · SMT GBPUSD`.
-- **Boyut:** Dikey boy, mum kalınlığı, grafikten uzaklık ve mum aralığı ayarlanabilir.
+Bu sürümden önceki, iki küçük grafikli (60 mum, FVG ve SMT'li) sürüm [`arrakis-toolkit-mini-grafikli.pine`](arrakis-toolkit-mini-grafikli.pine) dosyasında duruyor.
 
-<p align="center"><img src="images/mini-charts-close.png" width="420" alt="Mini grafiklere yakından bakış"></p>
-
-### Seviyeler: PDH/PDL, NWOG/NDOG, Midnight Open
+### Seviyeler: PDH/PDL, EQ, NWOG/NDOG, Midnight Open
 
 - **PDH/PDL, PWH/PWL, PMH/PML:** Önceki gün, hafta ve ayın high ve low seviyeleri. Seviye alınınca işaretlenir. Kaç gün, hafta ya da ay geriye gidileceği ayarlanabilir.
+- **PDEQ ve PWEQ:** Önceki günün ve haftanın EQ'su, yani high ile low'un ortası. Bulunduğumuz gün ya da hafta boyunca, kendi rengiyle noktalı çizgi olarak çizilir. Fiyat değince durmaz.
+- **Önceki HTF mumunun EQ'su:** 1m, 3m ve 5m grafikte önceki 1h mumun, 15m ve 30m grafikte önceki 4h mumun EQ'su. Her çizgi kendi saatinin içinde durur; bulunduğumuz saatinki tam renkte, öncekiler Temiz görünümde soluk.
 - **NWOG / NDOG:** Yeni haftanın ve yeni günün açılış boşlukları. Orta çizgisi (CE) de çizilir. Boşluk dolunca kutu orada durur, yarısı dolunca CE soluklaşır.
 - **Midnight Open (MO):** NY 00:00 açılış fiyatı. 17:00'ye kadar uzar ve dokunulunca durmaz. Varsayılan olarak son 5 gün çizilir.
 
@@ -167,7 +169,8 @@ Arrakis Toolkit brings everything I look at for intraday trading into one indica
 - Midnight Open
 - multi-timeframe FVGs
 - SMT divergences
-- higher-timeframe mini charts
+- a chart of the last 4 higher-timeframe candles
+- EQ lines of the previous day, week and HTF candle
 
 All times are New York time.
 
@@ -177,8 +180,8 @@ All times are New York time.
 - [Killzone boxes](#killzone-boxes)
 - [FVGs](#fvgs)
 - [SMT divergence](#smt-divergence)
-- [Mini charts (HTF candles)](#mini-charts-htf-candles)
-- [Levels: PDH/PDL, NWOG/NDOG, Midnight Open](#levels-pdhpdl-nwogndog-midnight-open)
+- [HTF candles](#htf-candles)
+- [Levels: PDH/PDL, EQ, NWOG/NDOG, Midnight Open](#levels-pdhpdl-eq-nwogndog-midnight-open)
 - [Separators](#separators)
 - [Watermark](#watermark-1)
 - [View: Clean / Full](#view-clean--full)
@@ -223,7 +226,8 @@ Fair Value Gaps are drawn from several timeframes at once: 1m, 5m, 15m, 30m, 1h,
 - **Midline (CE):** Drawn dashed. It fades once price touches it.
 - **Filled FVGs:** Not deleted. They stay faded.
 - **Distance from price:** The FVG just above and the one just below price keep full color. The others fade a little.
-- **Extension:** Can be set separately for each timeframe.
+- **Extension:** Can be set separately for each timeframe. 1D, 1W and 1M FVGs are **unlimited** by default, so they extend until filled.
+- **Old FVGs on low timeframes:** On a chart like 5m, TradingView loads only a few weeks of bars. The indicator also scans the full 1D, 1W and 1M history, so FVGs that formed before the loaded bars and are still unfilled are drawn too.
 
 ![Multi-timeframe FVGs with confirmation times](images/fvg.png)
 
@@ -240,34 +244,34 @@ The indicator compares two consecutive swings of two correlated symbols. If one 
   | 15m | 4h |
   | 1h, 4h | 1D |
 
-- **Mini charts:** Each mini chart also shows SMT on its own timeframe.
 - **Automatic pairing:** EURUSD ↔ GBPUSD, AUDUSD ↔ NZDUSD, USDJPY ↔ USDCHF, XAUUSD ↔ XAGUSD, NAS100 ↔ SPX500, US100 ↔ US500, NQ ↔ ES, MNQ ↔ MES, GC ↔ SI, BTC ↔ ETH. DXY is compared with EURUSD as an **inverse** pair. For any other symbol, pick the pair by hand in the settings (`Karşı sembol` → `Elle`).
 
-### Mini charts (HTF candles)
+### HTF candles
 
-Two small higher-timeframe charts sit to the right of price, so you can see the bigger picture without switching the chart.
+The **last 4 candles** of a higher timeframe sit to the right of price: the forming candle and the 3 before it. You see the bigger picture without switching the chart.
 
-![Mini charts](images/mini-charts.png)
+- **Timeframe:** Picked from the chart timeframe automatically, or set by hand.
 
-- **Timeframes:** Picked from the chart timeframe automatically, or set by hand.
+  | Chart | HTF candles |
+  |---|---|
+  | 1m | 15m |
+  | 3m, 5m | 1h |
+  | 15m, 30m | 4h |
+  | 1h – 4h | 1D |
+  | 1D | 1W |
+  | 1W | 1M |
 
-  | Chart | Upper group | Lower group |
-  |---|---|---|
-  | 1m | 15m | 1h |
-  | 5m | 1h | 1D |
-  | 15m | 4h | 1D |
-  | 1h – 4h | 1D | 1W |
-  | higher | 1M | 3M |
+- **Scale:** The candles are fitted into the price range of the last 100 bars, so their prices do not line up with the main chart.
+- **Labels:** Each candle shows its open time: the hour intraday, the weekday on 1D, the date on 1W, the month on 1M. The title shows the timeframe and the time left until the candle closes, for example `1h • 23:41`.
+- **Size:** Distance from price, candle width and candle spacing are adjustable.
 
-- **Contents:** The last 60 candles by default, in the same candle colors as the main chart. They show FVGs, a daily separator, a grid, a time axis, a last-price line and SMT.
-- **Title:** Shows the timeframe, the time left until the candle closes, and the SMT pair, for example `1h · 03:00 · SMT GBPUSD`.
-- **Size:** Height, candle width, distance from price and candle spacing are adjustable.
+The earlier version with two small charts (60 candles, with FVGs and SMT) is kept in [`arrakis-toolkit-mini-grafikli.pine`](arrakis-toolkit-mini-grafikli.pine).
 
-<p align="center"><img src="images/mini-charts-close.png" width="420" alt="Mini charts close-up"></p>
-
-### Levels: PDH/PDL, NWOG/NDOG, Midnight Open
+### Levels: PDH/PDL, EQ, NWOG/NDOG, Midnight Open
 
 - **PDH/PDL, PWH/PWL, PMH/PML:** Previous day, week and month highs and lows. A level is marked when it gets taken. You can set how many days, weeks or months back to draw.
+- **PDEQ and PWEQ:** The previous day's and week's EQ, the midpoint between high and low. Drawn through the current day or week as a dotted line in its own color. It does not stop on touch.
+- **Previous HTF candle EQ:** On 1m, 3m and 5m charts the previous 1h candle's EQ, on 15m and 30m the previous 4h candle's. Each line stays inside its own hour; the current one is in full color, earlier ones fade in the Clean view.
 - **NWOG / NDOG:** New week and new day opening gaps, with their midline (CE). A gap stops extending once it is filled, and its CE fades when half of it is filled.
 - **Midnight Open (MO):** The 00:00 NY opening price. It extends until 17:00 and does not stop on touch. The last 5 days are drawn by default.
 
